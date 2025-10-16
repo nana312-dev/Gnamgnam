@@ -1,0 +1,419 @@
+// Webサイト全体位の指定
+html {
+    font-family: "Noto Sans JP", sans-serif;
+    color: #333;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+// 変数の指定
+$mainColor: #f9f5ed;
+$baseColor: #fff;
+$accentColor: #83776a;
+$fontSizeSmall: 14px;
+$fontSizeMedium: 20px;
+$fontSizeLarge: 32px;
+
+// 共通パーツの指定
+
+.u-container {
+max-width: 1080px;
+    padding: 80px 40px;  //: 80px 140px;　デザインカンプは左右140？
+    margin: 0 auto;
+
+    @media screen and (max-width: 768px) {
+        max-width: 390px;
+        padding: 80px 20px;        
+    }
+}
+
+.u-sectionTitle{
+    color: $accentColor;
+    margin-bottom: 64px;
+
+    @media screen and (max-width: 768px){
+        margin-bottom: 40px;        
+    }
+
+    &En{
+        font-family: "Noto Serif Jp";
+        font-size: $fontSizeLarge;
+        font-weight: bold;
+    }
+
+    &JP{
+        display: block;
+        padding-left: 45px;
+        position: relative;
+    
+    
+        &::before{
+            position: absolute;
+            content: "";
+            width: 35px;
+            height: 1px;
+            background-color: $accentColor;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            left: 0;
+        }
+    }
+}
+
+.u-readMorebtn{
+    display: block;
+    width: 180px;
+    padding: 10px 0;
+    background-color: $baseColor;
+    border: 1px solid $accentColor;
+    color: $accentColor;
+    text-align: center;
+    position: relative;
+    transition: 0.2s;
+
+    @media screen and (max-width: 768px){
+        margin: 0 auto;
+    }
+
+    &:hover{
+        background-color: $accentColor;
+        color: $baseColor;
+    }
+
+    &::after{
+        position: absolute;
+        content: "";
+        width: 70px;
+        height: 1px;
+        background-color: $accentColor;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        right: -35px;
+        transition: 0.2s;
+        z-index: 10;
+    }
+
+    &--center{
+        margin: 0 auto;
+    }
+}
+
+
+
+
+// ヘッダー
+.header{
+    width: 100%;  //ディバイスによって幅が変わるため！
+    background-color: $baseColor;
+    position: fixed;   //固定
+    top: 0;  //最上部に
+    z-index: 100;  //重なりを決める。数値が大きいほど手前にくる。
+
+    &__inner {
+        max-width: 1080px;  //innerの最大幅は指定する。
+        margin: 0 auto;
+        display: flex;  //logoとnavを横並びに
+        justify-content: space-between;
+        align-items: center;  //logoとnavを上下中央揃えにする。
+        padding: 16px 0;  
+        @media screen and (max-width: 768px) {
+            padding: 16px 20px;
+        }
+        }
+        
+    &__logoLink { 
+           display: inline-block;
+
+    & img {
+            display: block;
+            max-width: 100%;
+           } 
+    }       
+
+    &__list {
+            display: flex;
+            gap: 40px;
+            @media screen and (max-width: 768px) {
+                gap: 24px;
+                
+            }
+    }
+
+    &__Link {
+            font-family: "Noto Serif JP";
+            font-weight: bold;
+            transition: 0.2s;
+            color:  $accentColor;
+            
+        &:hover{opacity: 0.7;}
+    }
+
+}
+
+    
+// ファーストビュー
+.main {
+    margin-top: 80px;
+}
+.firstView {
+    // width: 1280px;
+    height: 600px;  
+    margin-left: 280px;
+    position: relative;
+    background-image: url(../image/fv.png);
+    background-position: bottom;
+    background-size: cover;
+    // padding: 300px 0;
+
+    @media screen and (max-width: 768px) {
+        margin-left: 0;        
+    }
+
+    &__title {
+        border: 1px solid $accentColor;
+        width: 300px;
+        height: 300px;
+        background-color: rgba(255, 255, 255, 0.8);
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        font-family: "Noto Serif JP";
+        font-weight: bold;
+        font-size: 40px;
+        color: $accentColor; 
+        bottom: 80px;
+        left: -140px;
+        display: flex;     
+
+        @media screen and (max-width: 768px) {
+            width: 200px;
+            height: 200px;
+            top: 100px;
+            bottom: auto;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            font-size: 24px;           
+        }
+    }
+}
+
+// コンセプト
+.concept{
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 60px;
+
+        @media screen and (max-width: 768px) {
+            flex-direction: column;
+            gap: 40px;
+        }
+    }
+
+    &__text {
+        margin-bottom: 40px;
+    }
+    
+}
+
+// メニュー
+.menu{
+    background-color: $mainColor;
+
+    &__list{
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 40px;
+
+        @media screen and (max-width: 768px) {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    &__item{
+        position: relative;
+
+        &::before{
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-family: "Noto Serif JP";
+            font-size: $fontSizeLarge;
+            font-weight: bold;
+            color: $accentColor;
+            text-align: center;
+            line-height: 60px;
+        }
+
+        &:nth-of-type(1)::before{
+            content: "01";
+        }
+
+        &:nth-of-type(2){
+            margin-top: 40px;
+
+            @media screen and (max-width: 768px) {
+                margin-top: 0;
+             }
+        
+                
+            &::before {
+            content: "02";
+        }
+    }
+
+        &:nth-of-type(3){
+            margin-top: 80px;
+
+            @media screen and (max-width: 768px) {
+                margin-top: 0;                
+            }
+        }
+
+            &::before {
+            content: "03";
+        }
+    }
+
+
+    &__img {
+        margin-bottom: 16px;
+    }
+
+    &__price{
+        font-family: "Noto Serif JP";
+        font-weight: bold;
+        color: $accentColor;
+
+    } 
+}
+
+// 背景画像
+.fixedBg{
+    height: 500px;
+    background-image: url(../image/fixed_bg.png);
+    background-attachment: fixed;
+     background-position: center;
+    // 要素全体を完全に覆うように拡大・縮小する。余白は出ないが一部切り取られる場合も。
+    background-size: cover;   
+   
+
+    @media screen and (max-width: 768px) {
+        height: 350px;
+        background-attachment: scroll;
+        background-size: cover;
+    }
+}
+
+// ショップ
+.shop{
+    &__inner {
+       display: flex;
+       justify-content: space-between;
+       gap: 60px;
+       
+       @media screen and (max-width: 768px) {
+        flex-direction: column;
+        gap: 40px;
+       }
+    }
+
+    &__desc{
+       flex-grow: 1;      //余白があれば均等に広がって埋める。
+    }
+
+    &__title{
+        font-family: "Noto Serif JP";
+        font-size: $fontSizeMedium;
+        font-weight: bold;
+        color: $accentColor;
+    }
+
+    &__dlInner{
+        display: flex;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #ccc;
+    }
+
+    &__dlTitle{
+        width: 70px;
+        font-weight: normal;
+    }
+
+    &__dlData{
+        flex-grow: 1;
+    }
+}
+
+// フッター
+.footer{
+    background-color: $mainColor;
+
+    &__inner{
+        padding: 40px;
+        text-align: center;
+
+        @media screen and (max-width: 768px) {
+            padding: 40px 20px            
+        }
+    }
+
+    &__logoLink{
+        display: inline-block;
+        margin: 0 auto 16px;
+    }
+
+    &__list{
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 24px;
+
+        @media screen and (max-width:768px) {
+            gap: 16px;       
+        }
+    }
+
+    &__link{
+        font-family: "Noto Serif JP";
+        font-weight: bold;
+        color: $accentColor;
+        transition: 0.2s;
+
+        &:hover{
+            opacity: 0.7;
+        }
+    }
+
+    &__copy{
+        font-size: $fontSizeSmall;
+        color: $accentColor;
+    }
+}
+
+// 予約ボタン
+.fixedBtn{
+    display: inline-blok;
+    position: fixed;
+    bottom: 65px;    // 下から65pxの位置に固定
+    right: 0;        // 右に固定
+    z-index: 90;
+
+    &:hover{
+        opacity: 0.9;
+    }
+
+}
